@@ -1,0 +1,26 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h2>Your Tasks</h2>
+<a href="{% url 'tasks:task_create' %}" class="btn btn-primary mb-3">+ Add Task</a>
+<table class="table table-bordered">
+  <tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Created At</th>
+    <th>Actions</th>
+  </tr>
+  {% for task in tasks %}
+  <tr>
+    <td>{{ task.title }}</td>
+    <td>{{ task.status }}</td>
+    <td>{{ task.created_at }}</td>
+    <td>
+      <a href="{% url 'tasks:task_update' task.id %}" class="btn btn-warning btn-sm">Edit</a>
+      <a href="{% url 'tasks:task_delete' task.id %}" class="btn btn-danger btn-sm">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">No tasks found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
